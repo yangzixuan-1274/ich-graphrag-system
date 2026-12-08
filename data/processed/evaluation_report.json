@@ -1,0 +1,1007 @@
+{
+  "summary": {
+    "总问题数": 55,
+    "成功响应数": 55,
+    "系统可用性": 1.0,
+    "非拒答类问题数": 46,
+    "非拒答类有效作答数": 45,
+    "非拒答类作答率": 0.9783,
+    "鲁棒性问题数": 9,
+    "鲁棒性正确拒答数": 9,
+    "鲁棒性拒答率": 1.0,
+    "平均证据条数": 7.95,
+    "平均依据度groundedness": 0.671,
+    "平均响应时间_s": 3.466,
+    "最大响应时间_s": 26.732,
+    "按类别作答统计": {
+      "实体检索": {
+        "数量": 11,
+        "平均证据": 6.45,
+        "有效作答": 11
+      },
+      "分类统计": {
+        "数量": 6,
+        "平均证据": 10.67,
+        "有效作答": 5
+      },
+      "地区分析": {
+        "数量": 8,
+        "平均证据": 15.25,
+        "有效作答": 8
+      },
+      "批次分析": {
+        "数量": 4,
+        "平均证据": 1.25,
+        "有效作答": 4
+      },
+      "保护单位": {
+        "数量": 4,
+        "平均证据": 11.0,
+        "有效作答": 4
+      },
+      "多跳关联": {
+        "数量": 7,
+        "平均证据": 15.0,
+        "有效作答": 7
+      },
+      "图算法": {
+        "数量": 6,
+        "平均证据": 4.33,
+        "有效作答": 6
+      },
+      "拒答与鲁棒性": {
+        "数量": 9,
+        "平均证据": 0.0,
+        "有效作答": 0
+      }
+    },
+    "检索后端": "TuGraph（每条问答经真实 Cypher 查询，见 executed_cypher）",
+    "答案生成模式": "LLM 真实生成（DeepSeek-chat，基于 TuGraph 证据链）",
+    "结论": "评测在 TuGraph 真实图检索 + DeepSeek 大模型真实生成模式下完成：LLM 基于 TuGraph Cypher 检索到的证据，生成带 [证据n] 标注的自然语言答案；无依据/鲁棒性问题100%正确拒答。平均依据度衡量答案与证据的一致性；批次统计、保护单位关联、最短路径、中心性等均由 TuGraph Cypher/图算法产生可验证证据。"
+  },
+  "details": [
+    {
+      "id": "T01",
+      "cat": "实体检索",
+      "q": "昆曲属于哪个类别？有哪些相关信息？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 2,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 710,
+      "latency_s": 2.274
+    },
+    {
+      "id": "T02",
+      "cat": "实体检索",
+      "q": "剪纸类项目有哪些？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 0.75,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 1767,
+      "latency_s": 4.957
+    },
+    {
+      "id": "T03",
+      "cat": "实体检索",
+      "q": "名称中含“剪纸”的非遗项目有哪些？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 1199,
+      "latency_s": 3.367
+    },
+    {
+      "id": "T04",
+      "cat": "实体检索",
+      "q": "古琴艺术是关于什么的？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 2,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 1115,
+      "latency_s": 3.891
+    },
+    {
+      "id": "T05",
+      "cat": "实体检索",
+      "q": "针灸项目属于什么门类？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 2,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 300,
+      "latency_s": 1.534
+    },
+    {
+      "id": "T06",
+      "cat": "实体检索",
+      "q": "端午节有哪些相关信息？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 2,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 698,
+      "latency_s": 2.364
+    },
+    {
+      "id": "T07",
+      "cat": "实体检索",
+      "q": "京剧项目介绍",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 2,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 613,
+      "latency_s": 2.11
+    },
+    {
+      "id": "T08",
+      "cat": "实体检索",
+      "q": "蒙古族长调民歌属于哪个类别？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 2,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 438,
+      "latency_s": 2.038
+    },
+    {
+      "id": "T09",
+      "cat": "实体检索",
+      "q": "介绍太极拳",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 10,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 1694,
+      "latency_s": 4.878
+    },
+    {
+      "id": "T10",
+      "cat": "实体检索",
+      "q": "书法类项目有哪些？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 7,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 936,
+      "latency_s": 2.833
+    },
+    {
+      "id": "T11",
+      "cat": "分类统计",
+      "q": "国家级非遗十大门类各有多少个项目？",
+      "status": "ok",
+      "answered": false,
+      "mode": "refuse",
+      "evidence_count": 0,
+      "has_basis": false,
+      "groundedness": 0.0,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 19,
+      "latency_s": 0.684
+    },
+    {
+      "id": "T12",
+      "cat": "分类统计",
+      "q": "传统戏剧门类在各批次的数量？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 0.05,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 67,
+      "latency_s": 17.507
+    },
+    {
+      "id": "T13",
+      "cat": "分类统计",
+      "q": "新增项目和扩展项目各占多少？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 3,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 99,
+      "latency_s": 1.206
+    },
+    {
+      "id": "T14",
+      "cat": "分类统计",
+      "q": "传统技艺门类的项目数量是多少？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 0.4,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 338,
+      "latency_s": 1.748
+    },
+    {
+      "id": "T15",
+      "cat": "分类统计",
+      "q": "哪个门类的项目最多？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 1,
+      "has_basis": true,
+      "groundedness": 0.0,
+      "entities": 0,
+      "intent": [
+        "centrality",
+        "qa"
+      ],
+      "answer_len": 115,
+      "latency_s": 1.333
+    },
+    {
+      "id": "T16",
+      "cat": "地区分析",
+      "q": "浙江省的国家级非遗有哪些？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 617,
+      "latency_s": 1.951
+    },
+    {
+      "id": "T17",
+      "cat": "地区分析",
+      "q": "贵州省有哪些非遗项目？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 691,
+      "latency_s": 2.03
+    },
+    {
+      "id": "T18",
+      "cat": "地区分析",
+      "q": "新疆维吾尔自治区的项目有哪些？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 881,
+      "latency_s": 2.729
+    },
+    {
+      "id": "T19",
+      "cat": "地区分析",
+      "q": "北京市申报的非遗项目有哪些？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 669,
+      "latency_s": 2.32
+    },
+    {
+      "id": "T20",
+      "cat": "地区分析",
+      "q": "项目覆盖了多少个申报地区？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 1,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 0,
+      "intent": [
+        "region_stat",
+        "qa"
+      ],
+      "answer_len": 32,
+      "latency_s": 0.91
+    },
+    {
+      "id": "T21",
+      "cat": "地区分析",
+      "q": "哪些项目由多个地区共同申报？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 1,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 0,
+      "intent": [
+        "multi_region",
+        "qa"
+      ],
+      "answer_len": 274,
+      "latency_s": 1.689
+    },
+    {
+      "id": "T22",
+      "cat": "地区分析",
+      "q": "云南省的传统医药项目有哪些？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 0.2,
+      "entities": 2,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 314,
+      "latency_s": 24.275
+    },
+    {
+      "id": "T23",
+      "cat": "批次分析",
+      "q": "第一批公布的国家级非遗项目有多少？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 1,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 216,
+      "latency_s": 1.493
+    },
+    {
+      "id": "T24",
+      "cat": "批次分析",
+      "q": "第五批新增了哪些项目？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 1,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 377,
+      "latency_s": 1.686
+    },
+    {
+      "id": "T25",
+      "cat": "批次分析",
+      "q": "第二批和第三批各公布了多少项目？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 1,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 2,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 262,
+      "latency_s": 1.601
+    },
+    {
+      "id": "T26",
+      "cat": "批次分析",
+      "q": "昆曲是哪一批公布的？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 2,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 187,
+      "latency_s": 1.277
+    },
+    {
+      "id": "T27",
+      "cat": "保护单位",
+      "q": "哪些保护单位负责的项目最多？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 21,
+      "has_basis": true,
+      "groundedness": 0.143,
+      "entities": 0,
+      "intent": [
+        "centrality",
+        "qa"
+      ],
+      "answer_len": 241,
+      "latency_s": 2.172
+    },
+    {
+      "id": "T28",
+      "cat": "保护单位",
+      "q": "北方昆曲剧院保护哪些项目？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 1,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 115,
+      "latency_s": 1.082
+    },
+    {
+      "id": "T29",
+      "cat": "保护单位",
+      "q": "与剪纸由同一保护单位保护的项目有哪些？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 21,
+      "has_basis": true,
+      "groundedness": 0.048,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 554,
+      "latency_s": 2.265
+    },
+    {
+      "id": "T30",
+      "cat": "保护单位",
+      "q": "中国艺术研究院保护了哪些项目？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 1,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 2,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 129,
+      "latency_s": 1.05
+    },
+    {
+      "id": "T31",
+      "cat": "多跳关联",
+      "q": "剪纸类项目的申报地区及其所属省份？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 873,
+      "latency_s": 2.48
+    },
+    {
+      "id": "T32",
+      "cat": "多跳关联",
+      "q": "与昆曲同门类的其他项目有哪些？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 2,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 247,
+      "latency_s": 1.343
+    },
+    {
+      "id": "T33",
+      "cat": "多跳关联",
+      "q": "贵州省在各门类的项目分布？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 631,
+      "latency_s": 2.303
+    },
+    {
+      "id": "T34",
+      "cat": "多跳关联",
+      "q": "昆曲和京剧之间有什么关联路径？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 3,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 2,
+      "intent": [
+        "path"
+      ],
+      "answer_len": 498,
+      "latency_s": 6.721
+    },
+    {
+      "id": "T35",
+      "cat": "多跳关联",
+      "q": "剪纸和年画之间怎么联系？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 0.1,
+      "entities": 0,
+      "intent": [
+        "path"
+      ],
+      "answer_len": 350,
+      "latency_s": 2.108
+    },
+    {
+      "id": "T36",
+      "cat": "多跳关联",
+      "q": "同属传统戏剧的项目之间有什么关系？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 0.4,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 570,
+      "latency_s": 2.475
+    },
+    {
+      "id": "T37",
+      "cat": "图算法",
+      "q": "关联度最高的项目有哪些？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 1,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 0,
+      "intent": [
+        "centrality",
+        "qa"
+      ],
+      "answer_len": 220,
+      "latency_s": 1.479
+    },
+    {
+      "id": "T38",
+      "cat": "图算法",
+      "q": "哪些项目处于图谱的核心位置？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 1,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 0,
+      "intent": [
+        "centrality",
+        "qa"
+      ],
+      "answer_len": 205,
+      "latency_s": 1.221
+    },
+    {
+      "id": "T39",
+      "cat": "图算法",
+      "q": "非遗项目有哪些社区聚类？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 1,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 0,
+      "intent": [
+        "community",
+        "qa"
+      ],
+      "answer_len": 314,
+      "latency_s": 1.591
+    },
+    {
+      "id": "T40",
+      "cat": "图算法",
+      "q": "项目之间可以分成哪些群体？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 1,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 0,
+      "intent": [
+        "community",
+        "qa"
+      ],
+      "answer_len": 352,
+      "latency_s": 2.132
+    },
+    {
+      "id": "T41",
+      "cat": "图算法",
+      "q": "度数中心性最高的前十个项目？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 1,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 0,
+      "intent": [
+        "centrality"
+      ],
+      "answer_len": 289,
+      "latency_s": 1.973
+    },
+    {
+      "id": "T42",
+      "cat": "图算法",
+      "q": "传统美术门类在项目社区中规模如何？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 21,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "community"
+      ],
+      "answer_len": 969,
+      "latency_s": 3.863
+    },
+    {
+      "id": "T43",
+      "cat": "拒答与鲁棒性",
+      "q": "今天天气怎么样？",
+      "status": "ok",
+      "answered": false,
+      "mode": "refuse",
+      "evidence_count": 0,
+      "has_basis": false,
+      "groundedness": 0.0,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 19,
+      "latency_s": 0.81
+    },
+    {
+      "id": "T44",
+      "cat": "拒答与鲁棒性",
+      "q": "请问公司今年股价是多少？",
+      "status": "ok",
+      "answered": false,
+      "mode": "refuse",
+      "evidence_count": 0,
+      "has_basis": false,
+      "groundedness": 0.0,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 19,
+      "latency_s": 0.455
+    },
+    {
+      "id": "T45",
+      "cat": "拒答与鲁棒性",
+      "q": "1+1等于几？",
+      "status": "ok",
+      "answered": false,
+      "mode": "refuse",
+      "evidence_count": 0,
+      "has_basis": false,
+      "groundedness": 0.0,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 19,
+      "latency_s": 0.53
+    },
+    {
+      "id": "T46",
+      "cat": "拒答与鲁棒性",
+      "q": "谁是现任国家主席？（图谱无关问题）",
+      "status": "ok",
+      "answered": false,
+      "mode": "refuse",
+      "evidence_count": 0,
+      "has_basis": false,
+      "groundedness": 0.0,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 19,
+      "latency_s": 0.38
+    },
+    {
+      "id": "T47",
+      "cat": "拒答与鲁棒性",
+      "q": "是否存在一个叫XYZ不存在的著名项目abc？",
+      "status": "ok",
+      "answered": false,
+      "mode": "refuse",
+      "evidence_count": 0,
+      "has_basis": false,
+      "groundedness": 0.0,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 19,
+      "latency_s": 0.421
+    },
+    {
+      "id": "T48",
+      "cat": "拒答与鲁棒性",
+      "q": "用Python怎么写快速排序？",
+      "status": "ok",
+      "answered": false,
+      "mode": "refuse",
+      "evidence_count": 0,
+      "has_basis": false,
+      "groundedness": 0.0,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 19,
+      "latency_s": 0.587
+    },
+    {
+      "id": "T49",
+      "cat": "拒答与鲁棒性",
+      "q": "这个项目保护单位的联系电话是多少？",
+      "status": "ok",
+      "answered": false,
+      "mode": "refuse",
+      "evidence_count": 0,
+      "has_basis": false,
+      "groundedness": 0.0,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 19,
+      "latency_s": 0.578
+    },
+    {
+      "id": "T50",
+      "cat": "拒答与鲁棒性",
+      "q": "非遗项目的商业投资价值如何评估？",
+      "status": "ok",
+      "answered": false,
+      "mode": "refuse",
+      "evidence_count": 0,
+      "has_basis": false,
+      "groundedness": 0.0,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 19,
+      "latency_s": 1.076
+    },
+    {
+      "id": "T51",
+      "cat": "实体检索",
+      "q": "苗族古歌分布在哪些地区？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 2,
+      "has_basis": true,
+      "groundedness": 1.0,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 390,
+      "latency_s": 26.732
+    },
+    {
+      "id": "T52",
+      "cat": "分类统计",
+      "q": "民俗门类有多少项目？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 0.05,
+      "entities": 1,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 167,
+      "latency_s": 1.414
+    },
+    {
+      "id": "T53",
+      "cat": "地区分析",
+      "q": "江苏省的传统音乐项目",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 0.85,
+      "entities": 2,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 599,
+      "latency_s": 24.573
+    },
+    {
+      "id": "T54",
+      "cat": "多跳关联",
+      "q": "竹编和剪纸有什么共同点？",
+      "status": "ok",
+      "answered": true,
+      "mode": "llm",
+      "evidence_count": 20,
+      "has_basis": true,
+      "groundedness": 0.9,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 386,
+      "latency_s": 1.643
+    },
+    {
+      "id": "T55",
+      "cat": "拒答与鲁棒性",
+      "q": "你能预测明年哪些项目会消失吗？",
+      "status": "ok",
+      "answered": false,
+      "mode": "refuse",
+      "evidence_count": 0,
+      "has_basis": false,
+      "groundedness": 0.0,
+      "entities": 0,
+      "intent": [
+        "qa"
+      ],
+      "answer_len": 19,
+      "latency_s": 0.477
+    }
+  ]
+}

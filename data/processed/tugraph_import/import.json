@@ -1,0 +1,391 @@
+{
+  "schema": [
+    {
+      "label": "Project",
+      "type": "VERTEX",
+      "primary": "id",
+      "properties": [
+        {
+          "name": "id",
+          "type": "STRING"
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "index": true
+        },
+        {
+          "name": "num",
+          "type": "STRING",
+          "index": true
+        },
+        {
+          "name": "seq",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "project_num",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "intro",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "intro_len",
+          "type": "INT32"
+        },
+        {
+          "name": "level",
+          "type": "STRING",
+          "optional": true
+        },
+        {
+          "name": "source",
+          "type": "STRING",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "label": "Category",
+      "type": "VERTEX",
+      "primary": "id",
+      "properties": [
+        {
+          "name": "id",
+          "type": "STRING"
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "index": true
+        }
+      ]
+    },
+    {
+      "label": "Region",
+      "type": "VERTEX",
+      "primary": "id",
+      "properties": [
+        {
+          "name": "id",
+          "type": "STRING"
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "index": true
+        },
+        {
+          "name": "province",
+          "type": "STRING",
+          "index": true,
+          "optional": true
+        },
+        {
+          "name": "level",
+          "type": "STRING",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "label": "ProtectionUnit",
+      "type": "VERTEX",
+      "primary": "id",
+      "properties": [
+        {
+          "name": "id",
+          "type": "STRING"
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "index": true
+        }
+      ]
+    },
+    {
+      "label": "Batch",
+      "type": "VERTEX",
+      "primary": "id",
+      "properties": [
+        {
+          "name": "id",
+          "type": "STRING"
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "index": true
+        },
+        {
+          "name": "year",
+          "type": "INT32"
+        }
+      ]
+    },
+    {
+      "label": "ProjectType",
+      "type": "VERTEX",
+      "primary": "id",
+      "properties": [
+        {
+          "name": "id",
+          "type": "STRING"
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "index": true
+        }
+      ]
+    },
+    {
+      "label": "BELONGS_TO",
+      "type": "EDGE",
+      "constraints": [
+        [
+          "Project",
+          "Category"
+        ]
+      ]
+    },
+    {
+      "label": "DECLARED_IN",
+      "type": "EDGE",
+      "constraints": [
+        [
+          "Project",
+          "Region"
+        ]
+      ]
+    },
+    {
+      "label": "PROTECTED_BY",
+      "type": "EDGE",
+      "constraints": [
+        [
+          "Project",
+          "ProtectionUnit"
+        ]
+      ]
+    },
+    {
+      "label": "IN_BATCH",
+      "type": "EDGE",
+      "constraints": [
+        [
+          "Project",
+          "Batch"
+        ]
+      ]
+    },
+    {
+      "label": "TYPE_OF",
+      "type": "EDGE",
+      "constraints": [
+        [
+          "Project",
+          "ProjectType"
+        ]
+      ]
+    },
+    {
+      "label": "LOCATED_IN",
+      "type": "EDGE",
+      "constraints": [
+        [
+          "Region",
+          "Region"
+        ]
+      ],
+      "properties": [
+        {
+          "name": "relation",
+          "type": "STRING",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "label": "SHARES_UNIT_WITH",
+      "type": "EDGE",
+      "constraints": [
+        [
+          "Project",
+          "Project"
+        ]
+      ],
+      "properties": [
+        {
+          "name": "unit",
+          "type": "STRING",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "vertex_Project.csv",
+      "format": "CSV",
+      "label": "Project",
+      "header": 0,
+      "columns": [
+        "id",
+        "name",
+        "num",
+        "seq",
+        "project_num",
+        "intro",
+        "intro_len",
+        "level",
+        "source"
+      ]
+    },
+    {
+      "path": "vertex_Category.csv",
+      "format": "CSV",
+      "label": "Category",
+      "header": 0,
+      "columns": [
+        "id",
+        "name"
+      ]
+    },
+    {
+      "path": "vertex_Region.csv",
+      "format": "CSV",
+      "label": "Region",
+      "header": 0,
+      "columns": [
+        "id",
+        "name",
+        "province",
+        "level"
+      ]
+    },
+    {
+      "path": "vertex_ProtectionUnit.csv",
+      "format": "CSV",
+      "label": "ProtectionUnit",
+      "header": 0,
+      "columns": [
+        "id",
+        "name"
+      ]
+    },
+    {
+      "path": "vertex_Batch.csv",
+      "format": "CSV",
+      "label": "Batch",
+      "header": 0,
+      "columns": [
+        "id",
+        "name",
+        "year"
+      ]
+    },
+    {
+      "path": "vertex_ProjectType.csv",
+      "format": "CSV",
+      "label": "ProjectType",
+      "header": 0,
+      "columns": [
+        "id",
+        "name"
+      ]
+    },
+    {
+      "path": "edge_BELONGS_TO.csv",
+      "format": "CSV",
+      "label": "BELONGS_TO",
+      "header": 0,
+      "SRC_ID": "Project",
+      "DST_ID": "Category",
+      "columns": [
+        "SRC_ID",
+        "DST_ID"
+      ]
+    },
+    {
+      "path": "edge_DECLARED_IN.csv",
+      "format": "CSV",
+      "label": "DECLARED_IN",
+      "header": 0,
+      "SRC_ID": "Project",
+      "DST_ID": "Region",
+      "columns": [
+        "SRC_ID",
+        "DST_ID"
+      ]
+    },
+    {
+      "path": "edge_PROTECTED_BY.csv",
+      "format": "CSV",
+      "label": "PROTECTED_BY",
+      "header": 0,
+      "SRC_ID": "Project",
+      "DST_ID": "ProtectionUnit",
+      "columns": [
+        "SRC_ID",
+        "DST_ID"
+      ]
+    },
+    {
+      "path": "edge_IN_BATCH.csv",
+      "format": "CSV",
+      "label": "IN_BATCH",
+      "header": 0,
+      "SRC_ID": "Project",
+      "DST_ID": "Batch",
+      "columns": [
+        "SRC_ID",
+        "DST_ID"
+      ]
+    },
+    {
+      "path": "edge_TYPE_OF.csv",
+      "format": "CSV",
+      "label": "TYPE_OF",
+      "header": 0,
+      "SRC_ID": "Project",
+      "DST_ID": "ProjectType",
+      "columns": [
+        "SRC_ID",
+        "DST_ID"
+      ]
+    },
+    {
+      "path": "edge_LOCATED_IN.csv",
+      "format": "CSV",
+      "label": "LOCATED_IN",
+      "header": 0,
+      "SRC_ID": "Region",
+      "DST_ID": "Region",
+      "columns": [
+        "SRC_ID",
+        "DST_ID",
+        "relation"
+      ]
+    },
+    {
+      "path": "edge_SHARES_UNIT_WITH.csv",
+      "format": "CSV",
+      "label": "SHARES_UNIT_WITH",
+      "header": 0,
+      "SRC_ID": "Project",
+      "DST_ID": "Project",
+      "columns": [
+        "SRC_ID",
+        "DST_ID",
+        "unit"
+      ]
+    }
+  ]
+}

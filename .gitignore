@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 环境
+.env
+venv/
+.venv/
+
+# 大模型密钥（严禁提交）
+config/llm_config.json
+config/tugraph.json
+
+# TuGraph 运行时数据
+tugraph_data/
+*.log
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+
+# 临时
+*.tmp
+gate.json
+conv.json
+review_out.json
+
+# 截图/录屏中间产物
+evidence/raw/
+evidence/_frames/
