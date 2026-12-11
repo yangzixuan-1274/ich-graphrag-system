@@ -1,0 +1,20 @@
+# 构建上下文瘦身与密钥隔离
+.git
+.gitignore
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+
+# 真实密钥不进入镜像（容器运行时由 compose 挂载 config/ 提供）
+config/llm_config.json
+
+# 非运行必需内容
+data/raw/
+evidence/
+docs/
+tests/
+scripts/
+prompts/
+*.md

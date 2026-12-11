@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>非遗 GraphRAG 智能问答系统</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+  :root{--bg:#f5f6f8;--card:#fff;--primary:#8b1e2d;--primary2:#b23a48;--ink:#222;--sub:#666;--line:#e5e5e5;--accent:#c8a45c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100vh;overflow:hidden}
+  header{height:60px;background:linear-gradient(90deg,var(--primary),var(--primary2));color:#fff;display:flex;align-items:center;padding:0 22px;gap:14px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  header h1{font-size:18px;font-weight:700;letter-spacing:1px}
+  header .badge{font-size:11px;background:rgba(255,255,255,.18);padding:3px 9px;border-radius:10px}
+  header .stat{margin-left:auto;font-size:12px;opacity:.9}
+  .layout{display:grid;grid-template-columns:330px 1fr 380px;height:calc(100vh - 60px)}
+  .panel{background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  .panel:last-child{border-right:none;border-left:1px solid var(--line)}
+  .ptitle{padding:13px 16px;font-size:13px;font-weight:700;color:var(--primary);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .ptitle small{color:var(--sub);font-weight:400}
+  .scroll{overflow-y:auto;flex:1;padding:14px}
+  /* 会话管理 */
+  .sessbar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:#fcfcfd}
+  .sessbar button{background:#fff;border:1px solid var(--primary);color:var(--primary);border-radius:14px;font-size:11px;padding:4px 10px;cursor:pointer}
+  .sessbar button:hover{background:var(--primary);color:#fff}
+  .sessbar span{font-size:11px;color:var(--sub)}
+  .sesslist{max-height:132px;overflow-y:auto;border-bottom:1px solid var(--line);background:#fff}
+  .sess{display:flex;align-items:center;gap:6px;padding:7px 12px;font-size:12px;color:#444;cursor:pointer;border-left:3px solid transparent}
+  .sess:hover{background:#f7f7f8}
+  .sess.active{background:#fbf1f2;border-left-color:var(--primary);color:var(--primary);font-weight:700}
+  .sess .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sess .x{color:#bbb;font-size:13px;padding:0 2px}
+  .sess .x:hover{color:var(--primary)}
+  /* 会话列表 */
+  .chat-log{display:flex;flex-direction:column;gap:12px}
+  .msg{display:flex;gap:8px;font-size:13px;line-height:1.65}
+  .msg .who{flex:none;width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px}
+  .msg.ai .who{background:var(--accent)}
+  .msg .bubble{background:#f7f7f8;padding:9px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
+  .msg.ai .bubble{background:#fbf6f0;border-left:3px solid var(--accent)}
+  .msg .meta{font-size:11px;color:var(--sub);margin-top:6px}
+  .chip{display:inline-block;background:#eef1f5;color:#444;border-radius:4px;padding:1px 6px;margin:2px 4px 0 0;font-size:11px}
+  .ev{background:#fafafa;border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:6px;font-size:11px;color:#555;max-height:150px;overflow:auto}
+  .ev b{color:var(--primary)}
+  /* 中间 */
+  .mid{display:flex;flex-direction:column;min-height:0;background:#fafbfc}
+  .tabs{display:flex;border-bottom:1px solid var(--line);background:#fff}
+  .tab{padding:11px 20px;font-size:13px;cursor:pointer;color:var(--sub);border-bottom:2px solid transparent}
+  .tab.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:700}
+  .tabbody{flex:1;min-height:0;position:relative;display:none}
+  .tabbody.active{display:block}
+  #chart{width:100%;height:100%}
+  .inputbar{padding:12px 16px;background:#fff;border-top:1px solid var(--line)}
+  .inputrow{display:flex;gap:8px}
+  .inputrow input{flex:1;border:1px solid var(--line);border-radius:20px;padding:10px 16px;font-size:13px;outline:none}
+  .inputrow input:focus{border-color:var(--primary)}
+  .btn{background:var(--primary);color:#fff;border:none;border-radius:20px;padding:0 22px;font-size:13px;cursor:pointer}
+  .btn:hover{background:var(--primary2)}
+  .btn.ghost{background:#fff;color:var(--primary);border:1px solid var(--primary)}
+  .quick{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+  .quick span{font-size:11px;background:#f0f2f5;color:#555;padding:4px 10px;border-radius:12px;cursor:pointer}
+  .quick span:hover{background:#e4e8ee}
+  /* 右栏 */
+  .kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kpi div{background:#faf7f2;border:1px solid #efe6d5;border-radius:8px;padding:10px;text-align:center}
+  .kpi b{display:block;font-size:20px;color:var(--primary)}
+  .kpi small{font-size:11px;color:var(--sub)}
+  .bar{margin-top:12px}
+  .bar .row{display:flex;align-items:center;gap:6px;font-size:11px;margin-bottom:5px}
+  .bar .row .name{width:110px;color:#444;text-align:right;flex:none}
+  .bar .track{flex:1;background:#eee;border-radius:3px;height:12px;overflow:hidden}
+  .bar .fill{height:100%;background:linear-gradient(90deg,var(--primary2),var(--primary))}
+  .bar .row .v{width:36px;color:var(--sub)}
+  .loading{color:var(--sub);font-size:12px;padding:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>非遗 GraphRAG 智能问答系统</h1>
+  <span class="badge">TuGraph + 大模型 + 证据溯源</span>
+  <span class="stat" id="stat">图谱加载中…</span>
+</header>
+<div class="layout">
+  <!-- 左：会话 -->
+  <div class="panel">
+    <div class="ptitle">💬 对话式智能工作台 <small id="sessStat"></small></div>
+    <div class="sessbar">
+      <button onclick="newSession()">+ 新会话</button>
+      <span id="sessHint">历史会话保存在本地</span>
+    </div>
+    <div class="sesslist" id="sessList"></div>
+    <div class="scroll" id="chatLog">
+      <div class="msg ai"><div class="who">AI</div><div><div class="bubble">您好！我是基于国家级非遗知识图谱 + GraphRAG 的智能助手。可询问项目、类别、地区、保护单位，或做关联分析。例如：“昆曲属于哪个类别？”</div></div></div>
+    </div>
+    <div class="inputbar">
+      <div class="inputrow">
+        <input id="q" placeholder="输入您的问题…" onkeydown="if(event.key==='Enter')ask()">
+        <button class="btn" onclick="ask()">提问</button>
+      </div>
+      <div class="quick" id="quick"></div>
+    </div>
+  </div>
+
+  <!-- 中：图谱可视化 / 本体 -->
+  <div class="mid">
+    <div class="tabs">
+      <div class="tab active" data-t="graph" onclick="switchTab('graph')">知识图谱可视化</div>
+      <div class="tab" data-t="schema" onclick="switchTab('schema')">Schema 本体</div>
+      <div class="tab" data-t="evidence" onclick="switchTab('evidence')">证据链路</div>
+    </div>
+    <div class="tabbody active" id="tab-graph"><div id="chart"></div></div>
+    <div class="tabbody" id="tab-schema"><div class="scroll" id="schemaBox"></div></div>
+    <div class="tabbody" id="tab-evidence"><div class="scroll" id="evidenceBox" style="height:100%"><div class="loading">提问后在此查看可验证的证据链路。</div></div></div>
+  </div>
+
+  <!-- 右：业务面板 -->
+  <div class="panel">
+    <div class="ptitle">📊 图谱概览与业务分析</div>
+    <div class="scroll">
+      <div class="kpi" id="kpi"></div>
+      <div class="bar" id="catBar"><div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:8px">十大门类项目分布</div></div>
+      <div class="bar" id="batchBar"><div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:8px">五批次公布数量</div></div>
+      <div style="margin-top:16px;font-size:12px;font-weight:700;color:var(--primary)">场景约束</div>
+      <div style="font-size:11px;color:#555;line-height:1.9;margin-top:6px">
+        ✅ C 对话式工作台：多轮对话 / 历史会话<br>
+        ✅ E 高可信问答：证据溯源 / 冲突提示 / 无依据拒答<br>
+        ✅ F 复杂关联：多跳路径 / 中心性 / 社区发现
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API='';
+const SKEY='ich_sessions_v1', CKEY='ich_cur_session';
+let chart=null, lastResult=null, overview=null, sessions=[], curId=null;
+const QUICK=['昆曲有哪些相关信息？','剪纸类项目有哪些？','浙江省有哪些非遗？','传统戏剧在各批次的数量？','关联度最高的项目有哪些？','第一批公布了哪些项目？'];
+
+/* ---------- 会话管理（场景C：多轮对话 + 历史会话 + 本地持久化） ---------- */
+function loadSessions(){
+  try{sessions=JSON.parse(localStorage.getItem(SKEY)||'[]');}catch(e){sessions=[];}
+  if(!Array.isArray(sessions)||!sessions.length){
+    sessions=[{id:'s'+Date.now(),title:'新会话',ts:Date.now(),msgs:[]}];
+  }
+  curId=localStorage.getItem(CKEY);
+  if(!sessions.some(s=>s.id===curId))curId=sessions[0].id;
+  renderSessions();renderChat();
+}
+function saveSessions(){
+  try{localStorage.setItem(SKEY,JSON.stringify(sessions.slice(0,20)));localStorage.setItem(CKEY,curId);}catch(e){}
+}
+function curSess(){return sessions.find(s=>s.id===curId)||sessions[0];}
+function newSession(){
+  const s={id:'s'+Date.now(),title:'新会话',ts:Date.now(),msgs:[]};
+  sessions.unshift(s);curId=s.id;saveSessions();renderSessions();renderChat();
+  const el=document.getElementById('q');if(el)el.focus();
+}
+function switchSession(id){curId=id;saveSessions();renderSessions();renderChat();}
+function delSession(id,ev){
+  if(ev)ev.stopPropagation();
+  sessions=sessions.filter(s=>s.id!==id);
+  if(!sessions.length){newSession();return;}
+  if(curId===id)curId=sessions[0].id;
+  saveSessions();renderSessions();renderChat();
+}
+function renderSessions(){
+  const box=document.getElementById('sessList');
+  box.innerHTML=sessions.map(s=>'<div class="sess '+(s.id===curId?'active':'')+'" onclick="switchSession(\''+s.id+'\')">'+
+    '<span class="t">'+esc(s.title||'新会话')+'</span>'+
+    '<span class="x" onclick="delSession(\''+s.id+'\',event)">×</span></div>').join('');
+  document.getElementById('sessStat').textContent='· '+sessions.length+' 个会话';
+}
+function renderChat(){
+  const log=document.getElementById('chatLog');const s=curSess();
+  if(!s.msgs.length){
+    log.innerHTML='<div class="msg ai"><div class="who">AI</div><div><div class="bubble">您好！我是基于国家级非遗知识图谱 + GraphRAG 的智能助手。可询问项目、类别、地区、保护单位，或做关联分析。例如：“昆曲属于哪个类别？”</div></div></div>';
+    return;
+  }
+  log.innerHTML=s.msgs.map(m=>m.role==='user'
+    ? '<div class="msg"><div class="who">我</div><div><div class="bubble">'+esc(m.text)+'</div></div></div>'
+    : '<div class="msg ai"><div class="who">AI</div><div><div class="bubble">'+fmt(m.text)+'</div>'+(m.meta?'<div class="meta">'+m.meta+'</div>':'')+'</div></div>').join('');
+  log.scrollTop=log.scrollHeight;
+}
+
+function switchTab(t){
+  document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('active',e.dataset.t===t));
+  document.querySelectorAll('.tabbody').forEach(e=>e.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  if(t==='graph'&&chart)setTimeout(()=>chart.resize(),50);
+}
+async function init(){
+  loadSessions();
+  document.getElementById('quick').innerHTML=QUICK.map(q=>`<span onclick="askText(this.textContent)">${q}</span>`).join('');
+  overview=await (await fetch(API+'/api/graph/overview')).json();
+  document.getElementById('stat').textContent=`节点 ${overview.total_nodes} · 关系 ${overview.total_edges}`;
+  const k=overview.nodes;
+  document.getElementById('kpi').innerHTML=`
+    <div><b>${overview.total_nodes}</b><small>实体节点</small></div>
+    <div><b>${overview.total_edges}</b><small>关系边</small></div>
+    <div><b>${k.Project||0}</b><small>非遗项目</small></div>
+    <div><b>${k.Region||0}</b><small>申报地区</small></div>`;
+  // 门类/批次分布通过本地统计接口（不依赖TuGraph是否启动）
+  const stats=await (await fetch(API+'/api/graph/stats')).json();
+  renderBar('catBar',stats.categories,'十大门类项目分布');
+  renderBar('batchBar',stats.batches,'五批次公布数量');
+  // schema 展示
+  document.getElementById('schemaBox').innerHTML=`
+    <div style="font-size:12px;line-height:2;color:#444">
+    <b style="color:var(--primary)">实体类型（6）</b><br>
+    Project 项目 · Category 类别 · Region 地区 · ProtectionUnit 保护单位 · Batch 批次 · ProjectType 类型<br><br>
+    <b style="color:var(--primary)">关系类型（7）</b><br>
+    BELONGS_TO 属于 · DECLARED_IN 申报于 · PROTECTED_BY 保护单位 · IN_BATCH 公布批次<br>
+    TYPE_OF 类型 · LOCATED_IN 隶属 · SHARES_UNIT_WITH 同保护单位共现<br><br>
+    <b style="color:var(--primary)">GraphRAG 链路</b><br>
+    问题理解 → 实体识别/Text2Cypher → 图谱检索(实体/关系/路径/子图) → 上下文组织 → 大模型生成 → 证据溯源
+    </div>`;
+  chart=echarts.init(document.getElementById('chart'));
+  // 默认展示图谱中的一个真实项目子图（避免硬编码节点 id）
+  try{
+    const hit=await (await fetch(API+'/api/graph/search?q='+encodeURIComponent('昆曲')+'&limit=1')).json();
+    drawGraph((hit.hits&&hit.hits[0]&&hit.hits[0].id)||'',(hit.hits&&hit.hits[0]&&hit.hits[0].name)||'昆曲','Project');
+  }catch(e){drawGraph('','昆曲','Project');}
+}
+function renderBar(id,rows,title){
+  const max=Math.max(...rows.map(r=>r.v),1);
+  document.getElementById(id).innerHTML=`<div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:8px">${title}</div>`+
+    rows.map(r=>`<div class="row"><span class="name">${r.n}</span><div class="track"><div class="fill" style="width:${r.v/max*100}%"></div></div><span class="v">${r.v}</span></div>`).join('');
+}
+async function cypher(script){
+  try{const r=await (await fetch(API+'/api/graph/cypher',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({script})})).json();
+    return normalizeRows(r.result);
+  }catch(e){return [];}
+}
+function normalizeRows(result){
+  if(!result)return [];
+  let arr=Array.isArray(result)?result:(result.data||result.rows||[]);
+  if(!Array.isArray(arr))return [];
+  return arr.map(x=>{
+    if(typeof x!=='object')return {};
+    const o={};for(const k in x){let v=x[k];if(v&&typeof v==='object'&&'value'in v)v=v.value;o[k]=v;}
+    return o;
+  });
+}
+function askText(t){document.getElementById('q').value=t;ask();}
+async function ask(){
+  const q=document.getElementById('q').value.trim();if(!q)return;
+  const s=curSess();
+  document.getElementById('q').value='';
+  if(s.title==='新会话'){s.title=q.slice(0,14);}
+  s.msgs.push({role:'user',text:q});saveSessions();renderSessions();
+  const log=document.getElementById('chatLog');
+  if(!document.querySelector('#chatLog .msg.ai'))log.innerHTML='';
+  log.insertAdjacentHTML('beforeend','<div class="msg"><div class="who">我</div><div><div class="bubble">'+esc(q)+'</div></div></div>');
+  const waitId='w'+Date.now();
+  log.insertAdjacentHTML('beforeend','<div class="msg ai" id="'+waitId+'"><div class="who">AI</div><div><div class="loading">正在理解问题并检索图谱…</div></div></div>');
+  log.scrollTop=log.scrollHeight;
+  try{
+    const r=await (await fetch(API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,session_id:s.id})})).json();
+    lastResult=r;
+    const nm=r.answer_meta||{};
+    const ents=(r.entities||[]).map(e=>'<span class="chip">'+esc(e.label)+':'+esc(e.text)+'</span>').join('');
+    const t2c=r.text2cypher||{};
+    const meta='意图:'+(r.intent||[]).join('/')+' · 证据:'+r.evidence_count+'条 · 模式:'+(nm.mode||'-')+
+      ' · 依据度:'+(nm.groundedness!=null?nm.groundedness:'-')+
+      ' · Text2Cypher:'+(t2c.executed?('执行'+t2c.rows+'行'):'未执行');
+    document.getElementById(waitId).innerHTML='<div class="who">AI</div><div><div class="bubble">'+fmt(r.answer)+'</div>'+
+      '<div class="meta">'+meta+'</div><div>'+ents+'</div></div>';
+    s.msgs.push({role:'ai',text:r.answer,meta:meta+(ents?' '+ents:'')});saveSessions();
+    renderEvidence(r);
+    const proj=(r.entities||[]).find(e=>e.label==='Project')||(r.evidence||[]).find(e=>e.type==='project');
+    const pname=proj&&(proj.name||proj.text);
+    if(pname)drawGraph(proj.id||'',pname,'Project');
+    document.getElementById('sessStat').textContent='· '+sessions.length+' 个会话（多轮已开启）';
+  }catch(e){
+    document.getElementById(waitId).innerHTML='<div class="who">AI</div><div><div class="bubble">请求失败：'+esc(String(e))+'</div></div>';
+  }
+  const last=document.querySelector('#chatLog .msg.ai:last-child');
+  if(last)log.scrollTop=Math.max(last.offsetTop-log.offsetTop-8,0);
+}
+function renderEvidence(r){
+  const ev=r.evidence||[];
+  let html=`<div style="font-size:12px;color:#666;margin-bottom:8px">问题：<b style="color:#333">${esc(r.question)}</b></div>`;
+  html+=`<div class="ev"><b>生成的 Cypher：</b><br><code>${esc(r.cypher||'')}</code></div>`;
+  ev.forEach((e,i)=>{
+    let body='';
+    if(e.type==='entity')body=`实体 ${e.name}（${e.label}），编号 ${e.attrs.num||'-'}`;
+    else if(e.type==='relations')body=(e.items||[]).map(x=>`${x.edge} → ${x.target||x.source}`).join('；');
+    else if(e.type==='path')body=`${e.chain.join(' → ')}（${e.hops}跳）`;
+    else if(e.type==='centrality')body=(e.rows||[]).map(x=>`${x.project}(${x.degree})`).join('、');
+    else if(e.type==='project')body=`${e.name} ${e.num||''} · 来源 <a href="${e.source}" target="_blank">官方链接</a>`;
+    else if(e.type==='text2cypher')body=`大模型生成查询返回 ${e.count} 行；示例：${(e.rows||[]).slice(0,3).map(r=>Object.values(r).slice(0,3).join('/')).join('；')}`;
+    else if(e.type==='community')body=`项目簇规模：${(e.sizes||[]).join('、')}（${e.method||'共保护关系连通分量'}）`;
+    else body=JSON.stringify(e).slice(0,300);
+    html+=`<div class="ev"><b>[证据${i+1}] ${e.type}</b><br>${body}</div>`;
+  });
+  if(r.conflicts&&r.conflicts.length)html+=`<div class="ev" style="border-color:#c8a45c"><b>⚠ 冲突提示</b>：存在同名/多来源实体 ${r.conflicts.join('、')}</div>`;
+  document.getElementById('evidenceBox').innerHTML=html;
+}
+async function drawGraph(nodeId,name,label){
+  try{
+    let url=API+'/api/graph/subgraph?node_id='+encodeURIComponent(nodeId||'')+'&depth=1';
+    if(name)url+='&name='+encodeURIComponent(name)+'&label='+encodeURIComponent(label||'Project');
+    const d=await (await fetch(url)).json();
+    const centerId=d.center||nodeId;
+    const colors={Project:'#8b1e2d',Category:'#c8a45c',Region:'#4a7c8c',ProtectionUnit:'#6b8e5a',Batch:'#9b6fa8',ProjectType:'#b5651d'};
+    const labels=Object.keys(colors);
+    const idx={};labels.forEach((l,i)=>idx[l]=i);
+    const nodes=(d.nodes||[]).map(n=>({id:n.id,name:n.label?n.name:n.name,category:idx[n.label]||0,
+      value:n.label,symbolSize:n.id===centerId?46:24,
+      label:{show:true,position:'right',formatter:n.name,fontSize:11,color:'#333'}}));
+    const edges=(d.edges||[]).map(e=>({source:e.source,target:e.target,name:e.relation,
+      lineStyle:{color:'#cfcfd6',width:1.2,curveness:.08},label:{show:false}}));
+    chart.setOption({tooltip:{formatter:p=>p.data&&p.data.name?(p.data.name+(p.data.value?'<br/>'+p.data.value:'')+(p.data.relation?'<br/>'+p.data.relation:'')):''},
+      legend:{data:labels,top:0,textStyle:{fontSize:10}},
+      series:[{type:'graph',data:nodes,links:edges,categories:labels.map(name=>({name,itemStyle:{color:colors[name]}})),
+        roam:true,draggable:true,layout:'force',force:{repulsion:420,edgeLength:170,gravity:.06,layoutAnimation:true},
+        label:{position:'right'},edgeLabel:{show:false},emphasis:{focus:'adjacency',scale:1.2,edgeLabel:{show:true,formatter:p=>p.data.relation}}}]},true);
+  }catch(e){}
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+// 轻量渲染：仅把 **加粗** 与 `代码` 转成 HTML，其余全部转义，避免注入
+function fmt(s){
+  return esc(s).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>')
+              .replace(/`([^`\n]+)`/g,'<code style="background:#eee;padding:1px 4px;border-radius:3px">$1</code>');
+}
+init();
+</script>
+</body>
+</html>

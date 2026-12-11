@@ -1,0 +1,8 @@
+{
+  "provider": "dashscope",
+  "model": "qwen-plus",
+  "api_key": "sk-在这里填入你的API Key",
+  "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "temperature": 0.2,
+  "max_tokens": 1200
+}

@@ -1,0 +1,17 @@
+# ===== 后端服务 =====
+fastapi>=0.110.0
+uvicorn>=0.29.0
+python-multipart>=0.0.9
+pydantic>=2.7.0
+
+# ===== 数据采集 / HTTP =====
+requests>=2.31.0
+
+# ===== GraphRAG / LLM（OpenAI 兼容协议）=====
+openai>=1.30.0
+
+# ===== 图算法与可视化 =====
+networkx>=3.3
+
+# 说明：TuGraph 采用 REST 方式访问，无需安装 Python SDK；
+# 如需 SDK 或运行测试，见 requirements-dev.txt。

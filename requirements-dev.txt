@@ -1,0 +1,7 @@
+# 开发与验证依赖（运行系统本身不需要）
+-r requirements.txt
+pytest>=8.2.0
+playwright>=1.44.0
+
+# 说明：TuGraph 通过 REST 访问，导入在容器内用 lgraph_import 执行，
+# 无需安装 tugraph-db Python SDK。
