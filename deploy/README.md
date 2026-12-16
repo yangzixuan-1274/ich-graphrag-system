@@ -123,7 +123,7 @@ python graphrag/llm.py --test              # 测试当前配置
 | `qianfan` | 百度千帆 | ernie-speed-128k |
 | `openai` | OpenAI | gpt-4o-mini |
 
-只需在 `config/llm_config.json` 填 `provider` + `api_key` 两项即可，其余自动补全。**Key 不要提交到 Git**（`.gitignore` 已忽略 `config/llm_config.json`）。不配置 Key 时，系统自动使用"结构化证据答案"降级模式，功能链路完整可演示。
+只需在 `config/llm_config.json` 填 `provider` + `api_key` 两项即可，其余自动补全。**Key 不要写入版本库**（`.gitignore` 已忽略 `config/llm_config.json`）。不配置 Key 时，系统自动使用"结构化证据答案"降级模式，功能链路完整可演示。
 
 ## 七、启动前后端服务
 
@@ -142,4 +142,4 @@ python tests/evaluate.py
 
 ## 九、运行截图
 
-运行证据共 27 张截图与 1 段演示视频，见 `evidence/`：终端操作记录 `op_*.png`、TuGraph 原生界面 `00*.png`、应用界面 `0[1-5]_*.png`、浏览器访问实录 `08_access.png`。各图对应的操作步骤、命令与观察结果写在报告 `docs/REPORT.md` 第 4—8 章；TuGraph 界面图可执行 `python scripts/screenshot_tugraph.py` 复现（支持按图号单独重跑）。
+运行记录共 26 张截图与 1 段演示视频，见 `evidence/`：终端操作记录 `op_*.png`、TuGraph 原生界面 `00*.png`、应用界面 `0[1-5]_*.png`、浏览器访问实录 `08_access.png`。各图对应的操作步骤、命令与观察结果写在报告 `docs/REPORT.md` 第 4—8 章；TuGraph 界面图可执行 `python scripts/screenshot_tugraph.py` 复现（支持按图号单独重跑）。
