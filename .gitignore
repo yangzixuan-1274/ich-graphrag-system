@@ -31,3 +31,6 @@ review_out.json
 # 截图/录屏中间产物
 evidence/raw/
 evidence/_frames/
+
+# 导出 PDF（本地留存）
+docs/*.pdf

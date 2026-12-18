@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-非遗 GraphRAG 智能问答系统 - 后端 API（FastAPI）
+非遗知识图谱智能问答与关联分析系统 - 后端 API（FastAPI）
 =================================================
 接口：
   GET  /api/health              健康检查
@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.join(ROOT, "graphrag"))
 from rag_engine import GraphRAGEngine, GraphStore, guard_readonly
 from tugraph_client import TuGraphClient
 
-app = FastAPI(title="非遗GraphRAG智能问答系统", version="1.0")
+app = FastAPI(title="非遗知识图谱智能问答与关联分析系统", version="1.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 ENGINE = None

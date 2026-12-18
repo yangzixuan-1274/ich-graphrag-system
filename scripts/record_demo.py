@@ -99,7 +99,7 @@ with sync_playwright() as p:
     ask(page, "昆曲和京剧之间有什么关联路径？")
     page.wait_for_timeout(6000)
 
-    cap(page, "演示结束：国家级非遗 GraphRAG 智能问答系统（8256 节点 / 23493 关系）")
+    cap(page, "演示结束：非遗知识图谱智能问答与关联分析系统（8256 节点 / 23493 关系）")
     page.wait_for_timeout(3000)
 
     video_path = page.video.path()

@@ -1,8 +1,8 @@
-# 非遗 GraphRAG 智能问答系统
+# 非遗知识图谱智能问答与关联分析系统
 
 将中国国家级非物质文化遗产代表性项目名录构建为知识图谱，在 TuGraph 上提供自然语言问答、证据溯源与关联分析。
 
-版本 v1.1（2026-12-15）　工程设计报告：[`docs/REPORT.md`](docs/REPORT.md)　部署说明：[`deploy/README.md`](deploy/README.md)
+版本 v1.1（2026-12-15）　说明文档：[`docs/REPORT.md`](docs/REPORT.md)　部署说明：[`deploy/README.md`](deploy/README.md)
 
 ## 目录
 
@@ -164,7 +164,7 @@ backend/     FastAPI 服务与静态页面入口（问答 / 图谱 / 证据链�
 config/      配置模板（图库连接、模型凭据），真实配置不入库
 data/        raw 原始语料；processed 清洗语料、图数据、导入文件、评测与消融结果
 deploy/      TuGraph 部署、导入与运行维护说明
-docs/        工程设计报告、数据来源与合规说明
+docs/        说明文档、数据来源与合规说明
 evidence/    26 张实机截图与系统演示录像
 frontend/    单页前端（会话侧栏 + ECharts 图谱 + 证据卡片）
 graphrag/    TuGraph 客户端、导入生成、Cypher 查询集、GraphRAG 引擎、模型接口
@@ -184,7 +184,7 @@ tests/       55 题测试集、自动评测、消融分析、图谱质量回归
 
 | 类别 | 位置 | 说明 |
 |---|---|---|
-| 工程设计报告 | `docs/REPORT.md` | 数据资源、图谱构建、图库检索、检索增强生成、应用系统、测试评价、运行维护与工程构成，正文内嵌 26 张实机截图 |
+| 说明文档 | `docs/REPORT.md` | 数据资源、图谱构建、图库检索、检索增强生成、应用系统、测试评价、运行维护与工程构成，正文内嵌 26 张实机截图 |
 | 数据与图谱产物 | `data/` | 原始语料、清洗语料、图数据、13 个导入 CSV 与 `import.json` |
 | 系统源码 | `backend/`、`frontend/`、`graphrag/`、`kg/` | 服务、界面、检索与构建流水线 |
 | 部署说明 | `deploy/README.md` | 容器化部署、在线导入、凭据配置与运维命令 |
