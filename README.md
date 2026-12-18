@@ -2,7 +2,7 @@
 
 将中国国家级非物质文化遗产代表性项目名录构建为知识图谱，在 TuGraph 上提供自然语言问答、证据溯源与关联分析。
 
-说明文档：[`docs/REPORT.md`](docs/REPORT.md)　部署说明：[`deploy/README.md`](deploy/README.md)
+实验报告：[`docs/REPORT.md`](docs/REPORT.md)　部署说明：[`deploy/README.md`](deploy/README.md)
 
 ## 目录
 
